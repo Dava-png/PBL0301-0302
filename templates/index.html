@@ -1,0 +1,23 @@
+{% include 'header.html' %}
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+            <h1>{{appType}} | PBL-0302</h1>
+            <h3>Manajemen Mobil
+                <a href="{{url_for ('createcar')}}">Create</a>
+                /
+                <a href="{{url_for ('readcar')}}">Read</a>
+                /
+                <a href="{{url_for ('readcar')}}">Update</a>
+                /
+                <a href="{{url_for ('searchcar')}}">Search</a>
+                /
+                <a href="{{url_for ('delete')}}">Delete</a>
+                /
+                <a href="{{url_for ('help')}}">Help</a>
+            </h3>
+        </div>
+    </div>
+</body>
+{% include 'footer.html' %}

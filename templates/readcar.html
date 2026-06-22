@@ -1,0 +1,54 @@
+{% include 'header.html' %}
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+            <h1>{{appType}} | PBL-0302</h1>
+            <h3>Manajemen Mobil
+                <a href="{{url_for ('createcar')}}">Create</a>
+                /
+                <a href="{{url_for ('readcar')}}">Read</a>
+                /
+                <a href="{{url_for ('readcar')}}">Update</a>
+                /
+                <a href="{{url_for ('searchcar')}}">Search</a>
+                /
+                <a href="{{url_for ('delete')}}">Delete</a>
+            </h3>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-md-12">
+            <h4>Read Car Data</h4>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Brand</th>
+                        <th>Model</th>
+                        <th>Price</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in rows %}
+                    <tr>
+                        <td>{{row.id}}</td>
+                        <td>{{row.carname}}</td>
+                        <td>{{row.carbrand}}</td>
+                        <td>{{row.carmodel}}</td>
+                        <td>{{row.carprice}}</td>
+                        <td>
+                            <a href="{{url_for ('updatecar', id=row.id)}}">Update</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    </div>
+</body>
+{% include 'footer.html' %}

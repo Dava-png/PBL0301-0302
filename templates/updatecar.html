@@ -1,0 +1,49 @@
+{% include 'header.html' %}
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+            <h1>{{appType}} | PBL-0302</h1>
+            <h3>Manajemen Mobil
+                <a href="{{url_for ('createcar')}}">Create</a>
+                /
+                <a href="{{url_for ('readcar')}}">Read</a>
+                /
+                <a href="{{url_for ('readcar')}}">Update</a>
+                /
+                <a href="{{url_for ('searchcar')}}">Search</a>
+                /
+                <a href="{{url_for ('delete')}}">Delete</a>
+            </h3>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-md-12">
+            <h4>Update Car Data</h4>
+            <form role="form" action="{{url_for('updatecarsave')}}" method="POST">
+                <input type="hidden" name="id" value="{{row.id}}">
+                <div class="form-group">
+                    <label for="carName">Name</label>
+                    <input type="text" class="form-control" id="carName" name="carName" value="{{row.carname}}">
+                </div>
+                <div class="form-group">
+                    <label for="carBrand">Brand</label>
+                    <input type="text" class="form-control" id="carBrand" name="carBrand" value="{{row.carbrand}}">
+                </div>
+                <div class="form-group">
+                    <label for="carModel">Model</label>
+                    <input type="text" class="form-control" id="carModel" name="carModel" value="{{row.carmodel}}">
+                </div>
+                <div class="form-group">
+                    <label for="carPrice">Price</label>
+                    <input type="text" class="form-control" id="carPrice" name="carPrice" value="{{row.carprice}}">
+                </div>
+                <button type="submit" class="btn btn-primary mt-2 me-2">Update</button>
+                <a href="{{url_for ('readcar')}}" class="btn btn-secondary mt-2 me-2">Cancel</a>
+            </form>
+        </div>
+    </div>
+    </div>
+</body>
+{% include 'footer.html' %}

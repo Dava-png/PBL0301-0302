@@ -1,0 +1,62 @@
+{% include 'header.html' %}
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+            <h1>{{appType}} | PBL-0302</h1>
+            <h3>Manajemen Mobil
+                <a href="{{url_for ('createcar')}}">Create</a>
+                /
+                <a href="{{url_for ('readcar')}}">Read</a>
+                /
+                <a href="{{url_for ('readcar')}}">Update</a>
+                /
+                <a href="{{url_for ('searchcar')}}">Search</a>
+                /
+                <a href="{{url_for ('delete')}}">Delete</a>
+            </h3>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-md-12">
+            <h4>Search Car</h4>
+            <form role="form" action="{{url_for('searchcar')}}" method="GET">
+                <div class="form-group">
+                    <label for="keyword">Keyword</label>
+                    <input type="text" class="form-control" id="keyword" name="keyword" value="{{keyword if keyword}}">
+                </div>
+                <button type="submit" class="btn btn-primary mt-2 me-2">Search</button>
+            </form>
+            <br>
+            {% if results%}
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Brand</th>
+                        <th>Model</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in results%}
+                    <tr>
+                        <td>{{row.id}}</td>
+                        <td>{{row.carname}}</td>
+                        <td>{{row.carbrand}}</td>
+                        <td>{{row.carmodel}}</td>
+                        <td>{{row.carprice}}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                </table>
+                {% elif keyword %}
+                <p>Tidak ada hasil untuk "{{keyword}}"</p>
+                {% endif %}
+        </div>
+    </div>
+    </div>
+</body>
+{% include 'footer.html' %}
